@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Список записей</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet"
+        href="https://cdn.datatables.net/2.3.7/css/dataTables.dataTables.css">
+  <script src="https://cdn.datatables.net/2.3.7/js/dataTables.js"></script>
+</head>
+<body>
+<h1>Список записей</h1>
+ap
+<table id="records-table" class="display">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Date</th>
+  </tr>
+  </thead>
+  <tbody>
+  {% for r in records %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.name }}</td>
+      <td>{{ r.date.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<script>
+  $(document).ready(function () {
+    $('#records-table').DataTable();
+  });
+</script>
+
+<a href="{{ url_for('upload') }}">Назад к загрузке</a>
+</body>
+</html>
+

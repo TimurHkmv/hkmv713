@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Загрузка JSON</title>
+</head>
+<body>
+<h1>Загрузка JSON файла</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul>
+      {% for category, msg in messages %}
+        <li style="color: {{ 'red' if category == 'error' else 'green' }}">
+          {{ msg }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+  <input type="file" name="json_file" accept=".json">
+  <button type="submit">Загрузить</button>
+</form>
+
+<a href="{{ url_for('records_view') }}">Перейти к списку записей</a>
+</body>
+</html>
+
